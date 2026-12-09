@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KampusFit Club Membership</title>
+
+    <link rel="stylesheet" href="lab7_ExerB.css">
+</head>
+<body>
+
+    <nav class="sidenav">
+        <div class="nav-brand">Kampus<span>Fit</span></div>
+        <a href="#banner">Home</a>
+        <a href="#about">About</a>
+        <a href="#coach">Coach</a>
+        <a href="#join">Join</a>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- 1. Transparent Image Text Banner -->
+        <header id="banner" class="banner">
+            <img src="banner.jpg" alt="Students working out at KampusFit gym">
+            <div class="banner-overlay">
+                <h1>KampusFit Student Club</h1>
+                <p>Train Stronger. Move Together. Elevate Your Campus Fitness.</p>
+            </div>
+        </header>
+
+        <section id="about" class="section-box">
+            <h2>About KampusFit</h2>
+            <p class="about-text">
+                KampusFit is the official student fitness and wellness community at UMT. Whether you are a beginner looking to build healthy habits or an athlete training for peak endurance, our weekly group sessions, strength workshops, and outdoor bootcamps are open to all skill levels.
+            </p>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <h3>Weekly Group Workouts</h3>
+                    <p>Guided HIIT, cardio, and mobility sessions every Tuesday and Thursday evening.</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>Strength &amp; Conditioning</h3>
+                    <p>Learn safe lifting techniques and personalized workout programming from certified coaches.</p>
+                </div>
+                <div class="highlight-card">
+                    <h3>Campus Fitness Challenges</h3>
+                    <p>Track your progress, earn UMT merit points, and join inter-college fitness events.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Coach Profile Card Section -->
+        <section id="coach" class="section-box">
+            <h2>Meet Your Coach</h2>
+            <div class="profile-card">
+                <div class="profile-cover"></div>
+                <img src="coach.jpg" alt="Coach Khairul Zikri" class="profile-avatar">
+                <div class="profile-body">
+                    <h3>Coach Amirul Hakim</h3>
+                    <p class="profile-title">Head Strength &amp; Conditioning Coach</p>
+                    <p class="profile-bio">
+                        Certified Personal Trainer with 6 years of experience coaching university athletes and beginners in functional fitness, mobility, and injury prevention.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+                        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+                    </div>
+                    <a href="#join" class="contact-btn">Contact</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 & 5. Form on Image with Dynamic Progress Bar -->
+        <section id="join" class="join-section">
+            <div class="form-wrapper">
+                <h2>Join KampusFit Today</h2>
+                <p class="form-subtitle">Complete all four fields below to register for this semester's membership.</p>
+
+                <!-- Form Completion Progress Bar -->
+                <div class="progress-wrapper">
+                    <div class="progress-header">
+                        <span>Registration Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar">0%</div>
+                    </div>
+                    <p id="ready-message" class="ready-message"></p>
+                </div>
+
+                <!-- Membership Sign-Up Form -->
+                <form id="membership-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="fullName" class="track-field" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail Address</label>
+                        <input type="email" id="email" name="email" class="track-field" placeholder="student@ocean.umt.edu.my" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="track-field" placeholder="e.g. 012-3456789" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity">Preferred Activity</label>
+                        <select id="activity" name="activity" class="track-field" required>
+                            <option value="">-- Select an activity --</option>
+                            <option value="hiit">HIIT &amp; Cardio Bootcamp</option>
+                            <option value="strength">Strength &amp; Weight Training</option>
+                            <option value="yoga">Yoga &amp; Core Mobility</option>
+                            <option value="running">Campus Running Club</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Membership</button>
+                    <p id="submit-feedback" class="submit-feedback"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="lab7_ExerB.js"></script>
+</body>
+</html>

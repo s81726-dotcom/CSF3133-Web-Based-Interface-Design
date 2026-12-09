@@ -1,0 +1,458 @@
+/* Theme Color and Layout Variables */
+:root {
+    --bg-page: #0b1120;
+    --bg-surface: #111827;
+    --bg-card: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-primary: #38bdf8;
+    --accent-secondary: #818cf8;
+    --accent-success: #10b981;
+    --border-subtle: rgba(148, 163, 184, 0.18);
+    --nav-width: 220px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --transition: 0.3s ease;
+}
+
+/* Global Reset and Smooth Scrolling */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+}
+
+/* Fixed Vertical Side Navigation */
+.sidenav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--nav-width);
+    height: 100vh;
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border-subtle);
+    padding: 2rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 1000;
+}
+
+.nav-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 0 0.75rem 1.25rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-brand span {
+    color: var(--accent-primary);
+}
+
+.sidenav a {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all var(--transition);
+}
+
+.sidenav a:hover {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent-primary);
+    transform: translateX(4px);
+}
+
+/* Offset Main Content so Fixed Sidebar Never Covers Content */
+.main-content {
+    margin-left: var(--nav-width);
+}
+
+/* 1. Full-Width Banner with Semi-Transparent Centered Overlay */
+.banner {
+    position: relative;
+    width: 100%;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    overflow: hidden;
+}
+
+.banner img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 680px;
+    padding: 2rem 2.5rem;
+    background-color: rgba(11, 17, 32, 0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.banner-overlay h1 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+    color: var(--text-primary);
+}
+
+.banner-overlay p {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #cbd5e1;
+}
+
+/* Shared Section Layout */
+.section-box {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.section-box h2 {
+    font-size: 1.75rem;
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* About Section Cards */
+.about-text {
+    color: var(--text-secondary);
+    font-size: 1.02rem;
+    margin-bottom: 1.75rem;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.highlight-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+}
+
+.highlight-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--accent-primary);
+    font-size: 1.1rem;
+}
+
+.highlight-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+}
+
+/* 3. Coach Profile Card */
+.profile-card {
+    max-width: 420px;
+    margin: 1.5rem auto 0;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.profile-cover {
+    height: 110px;
+    background: linear-gradient(135deg, #0284c7, #6366f1);
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: -60px auto 0.85rem;
+    border: 4px solid var(--bg-card);
+    background-color: var(--bg-surface);
+    display: block;
+}
+
+.profile-body {
+    padding: 0 1.75rem 2rem;
+}
+
+.profile-body h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.4rem;
+}
+
+.profile-title {
+    margin: 0 0 0.9rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.profile-bio {
+    margin: 0 0 1.35rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.4rem;
+}
+
+.social-links a {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all var(--transition);
+}
+
+.social-links a:hover {
+    background-color: var(--accent-primary);
+    color: #0b1120;
+    transform: translateY(-2px);
+}
+
+.contact-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-primary), #0284c7);
+    color: #0b1120;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all var(--transition);
+}
+
+.contact-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* 4. Form on Background Image */
+.join-section {
+    background-image: url("join-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 4.5rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 520px;
+    background-color: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-lg);
+    padding: 2.25rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.form-wrapper h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.7rem;
+}
+
+.form-subtitle {
+    margin: 0 0 1.4rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+}
+
+/* 5. Form Completion Progress Bar */
+.progress-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #cbd5e1;
+}
+
+.progress-container {
+    width: 100%;
+    height: 24px;
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    color: var(--text-primary);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+    white-space: nowrap;
+    transition: width 0.3s ease;
+}
+
+.ready-message {
+    margin: 0.5rem 0 0;
+    min-height: 22px;
+    color: var(--accent-success);
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+/* Form Inputs and Submit Button */
+.form-group {
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background-color: rgba(11, 17, 32, 0.9);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 0.85rem 1.5rem;
+    margin-top: 0.5rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-primary), #0284c7);
+    color: #0b1120;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.submit-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.submit-feedback {
+    margin: 0.75rem 0 0;
+    text-align: center;
+    color: var(--accent-primary);
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+/* Responsive Media Query for Screens Narrower than 768px */
+@media (max-width: 768px) {
+    .sidenav {
+        width: 140px;
+        padding: 1.5rem 0.65rem;
+    }
+
+    .nav-brand {
+        font-size: 1.15rem;
+        padding: 0 0.4rem 1rem;
+    }
+
+    .sidenav a {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.88rem;
+    }
+
+    .main-content {
+        margin-left: 140px;
+    }
+
+    .banner-overlay {
+        padding: 1.35rem 1.25rem;
+    }
+
+    .highlights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .join-section {
+        padding: 2.5rem 1rem;
+    }
+
+    .form-wrapper {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .form-wrapper h2 {
+        font-size: 1.4rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 0.65rem 0.8rem;
+        font-size: 0.9rem;
+    }
+}
